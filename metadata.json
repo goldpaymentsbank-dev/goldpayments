@@ -1,0 +1,6 @@
+{
+  "name": "GoldPayments",
+  "description": "Banca móvil premium de alto rendimiento con validación CLABE y ledger local ultraveloz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
