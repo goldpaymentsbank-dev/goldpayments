@@ -1,0 +1,47 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model PerfilEmpresa {
+  id              Int      @id @default(1)
+  tipoUsuario     String   @default("Empresa")
+  cif             String   @unique
+  nombreEmpresa   String   @default("GoldPaymentsBank")
+  personaContacto String
+  direccion       String
+  pais            String   @default("Spain")
+  provincia       String
+  poblacion       String
+  codigoPostal    String
+  telefono        String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model MasterAccount {
+  id             Int      @id @default(1)
+  holderName     String   @default("OSCAR BUENO (MASTER)")
+  accountType    String   @default("MASTER ACCOUNT BALANCE")
+  balance        Decimal  @db.Decimal(18, 2)
+  clabe          String   @unique
+  networkName    String   @default("STP Network")
+  regulationText String   @default("Sujeto a Liquidaciones Colectivas")
+  updatedAt      DateTime @updatedAt
+}
+
+model Transferencia {
+  id             String   @id @default(uuid())
+  clabeDestino   String
+  beneficiario   String
+  monto          Decimal  @db.Decimal(18, 2)
+  concepto       String
+  bancoDestino   String
+  estado         String   @default("PENDIENTE")
+  referenciaStp  String   @unique
+  createdAt      DateTime @default(now())
+}
